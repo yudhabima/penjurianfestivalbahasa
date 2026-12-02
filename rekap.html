@@ -75,7 +75,7 @@
         <div class="stat-value" id="rekapTotalPeserta">0</div>
       </div>
       <div class="stat-card green">
-        <div class="stat-label">Penilaian Lengkap (2 Juri)</div>
+        <div class="stat-label" id="rekapLengkapLabel">Penilaian Lengkap</div>
         <div class="stat-value" id="rekapLengkap">0</div>
       </div>
       <div class="stat-card gold">
@@ -90,7 +90,7 @@
     <section class="card">
       <div class="card-header">
         <div>
-          <h2 class="card-title" id="tableCategoryHeading">Rekapitulasi Gabungan Juri 1 &amp; Juri 2</h2>
+          <h2 class="card-title" id="tableCategoryHeading">Rekapitulasi Gabungan Dewan Juri</h2>
           <p style="font-size: 0.82rem; color: var(--text-muted);" id="tableCategorySub">-</p>
         </div>
         <span class="badge badge-info no-print">Babak Final • 10 Peserta</span>
@@ -98,7 +98,7 @@
 
       <div class="table-wrap">
         <table>
-          <thead>
+          <thead id="rekapTableHead">
             <tr>
               <th style="width: 90px;">Peringkat</th>
               <th>No. Peserta</th>
@@ -124,7 +124,7 @@
 
       <!-- Area Tanda Tangan Khusus Cetak -->
       <div class="print-header" style="border: none; margin-top: 2rem; text-align: left;">
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; font-size: 0.85rem;">
+        <div id="printSignGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; font-size: 0.85rem;">
           <div>
             <p>Mengetahui,<br />Ketua MGMP Bahasa Indonesia Kab. Gresik</p>
             <br /><br /><br />

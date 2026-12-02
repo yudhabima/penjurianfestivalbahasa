@@ -16,7 +16,8 @@
         <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" class="brand-logo" />
         <div>
           <div class="brand-title">Panel Panitia / Admin MGMP</div>
-          <div class="brand-sub">Manajemen Finalis (10 Peserta/Kategori) &amp; Progres 16 Juri</div>
+          <div class="brand-sub">Manajemen Finalis (10 Peserta/Kategori) &amp; Progres 20 Juri (SD: 3 Juri, SMP: 2 Juri)
+          </div>
         </div>
       </div>
       <nav class="nav-actions">
@@ -49,7 +50,7 @@
         <div class="stat-value" id="adminTotalFinalists">0</div>
       </div>
       <div class="stat-card gold">
-        <div class="stat-label">Penilaian Selesai (2 Juri)</div>
+        <div class="stat-label">Penilaian Selesai (Semua Juri)</div>
         <div class="stat-value" id="adminTotalCompleted">0</div>
       </div>
     </section>
@@ -105,8 +106,8 @@
           style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.55rem;">
           <li>Babak final diikuti <strong>10 peserta</strong> di setiap kategori lomba (total 80 finalis untuk 8
             kategori).</li>
-          <li>Setiap kategori dinilai oleh <strong>2 orang juri</strong> (Juri 1 &amp; Juri 2) dengan skor maksimal
-            masing-masing <strong>100 poin</strong>.</li>
+          <li>Kategori jenjang <strong>SD/MI</strong> dinilai oleh <strong>3 orang juri</strong> (maks. 300 poin) dan
+            jenjang <strong>SMP/MTs</strong> dinilai oleh <strong>2 orang juri</strong> (maks. 200 poin).</li>
           <li>Nilai yang diinputkan juri otomatis terakumulasi ke database rekap per kategori.</li>
           <li>Peringkat diurutkan otomatis berdasarkan <strong>Jumlah Keseluruhan</strong> tertinggi.</li>
         </ul>
@@ -116,7 +117,7 @@
     <!-- Monitoring Progres Penjurian 8 Kategori -->
     <section class="card mb-2">
       <div class="card-header">
-        <h2 class="card-title">Pantauan Progres Penjurian (8 Kategori × 10 Finalis × 2 Juri)</h2>
+        <h2 class="card-title">Pantauan Progres Penjurian (SD/MI: 3 Juri • SMP/MTs: 2 Juri)</h2>
         <button type="button" id="refreshAdminBtn" class="btn btn-outline btn-sm">Muat Ulang</button>
       </div>
       <div class="table-wrap">
@@ -128,6 +129,7 @@
               <th class="text-right">Finalis</th>
               <th class="text-right">Dinilai Juri 1</th>
               <th class="text-right">Dinilai Juri 2</th>
+              <th class="text-right">Dinilai Juri 3</th>
               <th>Status Kategori</th>
             </tr>
           </thead>

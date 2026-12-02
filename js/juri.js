@@ -60,12 +60,28 @@
       adminCatSelect.appendChild(opt);
     });
 
+    function syncAdminSlotOptions() {
+      const juryCount = getCategoryJuryCount(state.categoryId);
+      if (state.juriSlot > juryCount) {
+        state.juriSlot = 1;
+      }
+      adminSlotSelect.innerHTML = '';
+      for (let i = 1; i <= juryCount; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `Sebagai Juri ${i}`;
+        adminSlotSelect.appendChild(opt);
+      }
+      adminSlotSelect.value = String(state.juriSlot);
+    }
+
     adminCatSelect.value = state.categoryId;
-    adminSlotSelect.value = String(state.juriSlot);
+    syncAdminSlotOptions();
 
     adminCatSelect.addEventListener('change', () => {
       state.categoryId = adminCatSelect.value;
       state.selectedParticipantId = null;
+      syncAdminSlotOptions();
       loadData();
     });
 
@@ -122,11 +138,10 @@
           <div class="participant-meta">${escapeHtml(p.school)} • ${escapeHtml(p.kelas)}</div>
         </div>
         <div>
-          ${
-            myScore
-              ? `<span class="badge badge-success">Skor: ${myScore.totalScore}</span>`
-              : `<span class="badge badge-warning">Belum</span>`
-          }
+          ${myScore
+          ? `<span class="badge badge-success">Skor: ${myScore.totalScore}</span>`
+          : `<span class="badge badge-warning">Belum</span>`
+        }
         </div>
       `;
       item.addEventListener('click', () => selectParticipant(p.id));

@@ -40,10 +40,16 @@
     totalFinalistsEl.textContent = overviewCache.participants.length;
     let completedCount = 0;
     overviewCache.participants.forEach(p => {
+      const juryCount = getCategoryJuryCount(p.categoryId);
       const pScores = overviewCache.scores.filter(s => s.participantId === p.id);
-      const hasJ1 = pScores.some(s => Number(s.juriSlot) === 1);
-      const hasJ2 = pScores.some(s => Number(s.juriSlot) === 2);
-      if (hasJ1 && hasJ2) completedCount++;
+      let allFilled = true;
+      for (let slot = 1; slot <= juryCount; slot++) {
+        if (!pScores.some(s => Number(s.juriSlot) === slot)) {
+          allFilled = false;
+          break;
+        }
+      }
+      if (allFilled) completedCount++;
     });
     totalCompletedEl.textContent = completedCount;
   }
@@ -51,17 +57,25 @@
   function renderProgressTable() {
     progressBody.innerHTML = '';
     APP_CONFIG.CATEGORIES.forEach(cat => {
+      const juryCount = getCategoryJuryCount(cat);
       const catParticipants = overviewCache.participants.filter(p => p.categoryId === cat.id);
       const catScores = overviewCache.scores.filter(s => s.categoryId === cat.id);
       const j1Count = new Set(catScores.filter(s => Number(s.juriSlot) === 1).map(s => s.participantId)).size;
       const j2Count = new Set(catScores.filter(s => Number(s.juriSlot) === 2).map(s => s.participantId)).size;
+      const j3Count = new Set(catScores.filter(s => Number(s.juriSlot) === 3).map(s => s.participantId)).size;
       const total = catParticipants.length;
+
+      const allComplete =
+        j1Count >= total &&
+        j2Count >= total &&
+        (juryCount < 3 || j3Count >= total);
+      const anyProgress = j1Count > 0 || j2Count > 0 || (juryCount >= 3 && j3Count > 0);
 
       let statusHtml = '<span class="badge badge-neutral">Belum Ada Peserta</span>';
       if (total > 0) {
-        if (j1Count >= total && j2Count >= total) {
+        if (allComplete) {
           statusHtml = '<span class="badge badge-success">Selesai 100%</span>';
-        } else if (j1Count > 0 || j2Count > 0) {
+        } else if (anyProgress) {
           statusHtml = '<span class="badge badge-warning">Sedang Berjalan</span>';
         } else {
           statusHtml = '<span class="badge badge-danger">Belum Dinilai</span>';
@@ -75,6 +89,7 @@
         <td class="text-right">${total} / ${FINAL_QUOTA}</td>
         <td class="text-right">${j1Count} / ${total}</td>
         <td class="text-right">${j2Count} / ${total}</td>
+        <td class="text-right">${juryCount >= 3 ? `${j3Count} / ${total}` : '-'}</td>
         <td>${statusHtml}</td>
       `;
       progressBody.appendChild(tr);
