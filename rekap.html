@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekapitulasi &amp; Urutan Juara — Festival Bulan Bahasa & Sastra Indonesia 2026</title>
+  <link rel="icon" type="image/png" href="assets/logo-mgmp.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" class="brand-logo" />
+        <div>
+          <div class="brand-title">Rekapitulasi Nilai &amp; Peringkat Juara</div>
+          <div class="brand-sub">MGMP Bahasa Indonesia Kabupaten Gresik — Festival Bulan Bahasa 2026</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <a href="juri.html" class="nav-link">Input Nilai</a>
+        <a href="rekap.html" class="nav-link active">Rekap &amp; Juara</a>
+        <a href="admin.html" id="navAdminLink" class="nav-link" style="display: none;">Kelola Panitia</a>
+        <span class="user-pill" id="userBadge">-</span>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.92);">
+          Keluar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Kop Surat Khusus Saat Cetak / Print -->
+    <div class="print-header">
+      <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" style="height: 54px; width: auto; margin-bottom: 0.35rem;" />
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.2rem;">MGMP BAHASA INDONESIA KABUPATEN GRESIK</h2>
+      <h3 style="font-size: 1rem; margin-bottom: 0.2rem;">FESTIVAL BULAN BAHASA DAN SASTRA INDONESIA 2026</h3>
+      <p style="font-size: 0.85rem;">Tema: "Semangat Satu, Bahasa Indonesia" • Berita Acara Rekapitulasi Nilai &amp; Urutan Juara</p>
+    </div>
+
+    <!-- Filter & Aksi -->
+    <section class="card mb-2 no-print">
+      <div class="flex-between">
+        <div class="flex-gap">
+          <div>
+            <label class="form-label" for="filterJenjang" style="margin-bottom: 0.2rem;">Jenjang</label>
+            <select id="filterJenjang" class="form-control" style="width: auto;">
+              <option value="ALL">Semua Jenjang</option>
+              <option value="SD/MI">SD/MI</option>
+              <option value="SMP/MTs">SMP/MTs</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="filterCategory" style="margin-bottom: 0.2rem;">Kategori Lomba</label>
+            <select id="filterCategory" class="form-control" style="min-width: 280px;"></select>
+          </div>
+        </div>
+
+        <div class="flex-gap">
+          <button type="button" id="refreshRekapBtn" class="btn btn-outline">Muat Ulang Data</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-navy">Unduh CSV / Excel</button>
+          <button type="button" id="printRekapBtn" class="btn btn-primary">Cetak Berita Acara</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Kategori Terpilih -->
+    <section class="grid-4 mb-2">
+      <div class="stat-card">
+        <div class="stat-label">Kategori Terpilih</div>
+        <div class="stat-value" id="rekapCatTitle" style="font-size: 1.05rem;">-</div>
+      </div>
+      <div class="stat-card navy">
+        <div class="stat-label">Jumlah Peserta</div>
+        <div class="stat-value" id="rekapTotalPeserta">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Penilaian Lengkap (2 Juri)</div>
+        <div class="stat-value" id="rekapLengkap">0</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Skor Tertinggi</div>
+        <div class="stat-value" id="rekapTopScore">0</div>
+      </div>
+    </section>
+
+    <div id="rekapAlert" class="alert alert-info no-print" style="display: none;"></div>
+
+    <!-- Tabel Rekapitulasi Terpadu -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="tableCategoryHeading">Rekapitulasi Gabungan Juri 1 &amp; Juri 2</h2>
+          <p style="font-size: 0.82rem; color: var(--text-muted);" id="tableCategorySub">-</p>
+        </div>
+        <span class="badge badge-info no-print">Babak Final • 10 Peserta</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 90px;">Peringkat</th>
+              <th>No. Peserta</th>
+              <th>Nama Peserta &amp; Sekolah</th>
+              <th class="text-right">Total Juri 1</th>
+              <th>Catatan Juri 1</th>
+              <th class="text-right">Total Juri 2</th>
+              <th>Catatan Juri 2</th>
+              <th class="text-right">Jumlah Keseluruhan</th>
+              <th class="text-right">Rata-rata</th>
+              <th class="no-print">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTableBody">
+            <tr>
+              <td colspan="10" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                Memuat data rekapitulasi...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Area Tanda Tangan Khusus Cetak -->
+      <div class="print-header" style="border: none; margin-top: 2rem; text-align: left;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; font-size: 0.85rem;">
+          <div>
+            <p>Mengetahui,<br />Ketua MGMP Bahasa Indonesia Kab. Gresik</p>
+            <br /><br /><br />
+            <p>_____________________________</p>
+          </div>
+          <div>
+            <p>Juri 1,</p>
+            <br /><br /><br /><br />
+            <p>_____________________________</p>
+          </div>
+          <div>
+            <p>Juri 2,</p>
+            <br /><br /><br /><br />
+            <p>_____________________________</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 MGMP Bahasa Indonesia Kabupaten Gresik • Festival Bulan Bahasa dan Sastra Indonesia
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/rekap.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Penilaian Juri — Festival Bulan Bahasa & Sastra Indonesia 2026</title>
+  <link rel="icon" type="image/png" href="assets/logo-mgmp.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" class="brand-logo" />
+        <div>
+          <div class="brand-title">Lembar Penilaian Dewan Juri</div>
+          <div class="brand-sub" id="juriCategoryHeader">Memuat kategori lomba...</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <a href="juri.html" class="nav-link active">Input Nilai</a>
+        <a href="rekap.html" class="nav-link">Rekap &amp; Juara</a>
+        <a href="admin.html" id="navAdminLink" class="nav-link" style="display: none;">Kelola Panitia</a>
+        <span class="user-pill" id="userBadge">-</span>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.92);">
+          Keluar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Progres Juri -->
+    <section class="grid-4 mb-2">
+      <div class="stat-card">
+        <div class="stat-label">Kategori &amp; Peran</div>
+        <div class="stat-value" id="statRole" style="font-size: 1.15rem;">-</div>
+      </div>
+      <div class="stat-card navy">
+        <div class="stat-label">Total Peserta</div>
+        <div class="stat-value" id="statTotalPeserta">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Sudah Anda Nilai</div>
+        <div class="stat-value" id="statSudahDinilai">0</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Belum Dinilai</div>
+        <div class="stat-value" id="statBelumDinilai">0</div>
+      </div>
+    </section>
+
+    <!-- Selector Kategori Khusus Admin (Jika Admin membuka halaman input juri) -->
+    <section id="adminOverrideBox" class="card mb-2" style="display: none;">
+      <div class="flex-between">
+        <div>
+          <strong>Mode Panitia/Admin:</strong> Anda dapat meninjau atau membantu input nilai untuk kategori dan slot
+          juri mana pun.
+        </div>
+        <div class="flex-gap">
+          <select id="adminCategorySelect" class="form-control" style="width: auto;"></select>
+          <select id="adminSlotSelect" class="form-control" style="width: auto;">
+            <option value="1">Sebagai Juri 1</option>
+            <option value="2">Sebagai Juri 2</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="pageAlert" class="alert" style="display: none;"></div>
+
+    <div class="juri-layout">
+      <!-- Daftar Peserta -->
+      <aside class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daftar Peserta</h2>
+          <button type="button" id="refreshBtn" class="btn btn-outline btn-sm">Muat Ulang</button>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="searchParticipant" class="form-control"
+            placeholder="Cari no. peserta, nama, atau sekolah..." />
+        </div>
+
+        <div id="participantList" class="participant-list">
+          <p style="color: var(--text-muted); font-size: 0.875rem;">Memuat daftar peserta...</p>
+        </div>
+      </aside>
+
+      <!-- Form Penilaian -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="selectedParticipantTitle">Pilih Peserta untuk Dinilai</h2>
+            <div id="selectedParticipantMeta" style="font-size: 0.85rem; color: var(--text-muted);">
+              Klik salah satu nama peserta di sebelah kiri untuk mulai mengisi skor dan catatan.
+            </div>
+          </div>
+          <span id="selectedScoreStatus" class="badge badge-neutral">Belum Dipilih</span>
+        </div>
+
+        <form id="scoringForm" style="display: none;">
+          <div id="criteriaContainer"></div>
+
+          <div class="total-banner">
+            <div>
+              <div style="font-size: 0.82rem; opacity: 0.9;">Total Nilai Anda (<span id="bannerSlotLabel">Juri</span>)
+              </div>
+              <div style="font-size: 0.78rem; opacity: 0.8;">Skor maksimal per juri: 100 poin</div>
+            </div>
+            <div style="font-size: 1.9rem; font-weight: 800;" id="liveTotalScore">0</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="juryNotes">Catatan &amp; Masukan Juri (Opsional namun disarankan)</label>
+            <textarea id="juryNotes" class="form-control"
+              placeholder="Tuliskan catatan apresiasi, kekurangan, atau rekomendasi untuk peserta ini..."></textarea>
+          </div>
+
+          <div class="flex-between">
+            <span id="lastSavedInfo" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+            <div class="flex-gap">
+              <button type="button" id="resetFormBtn" class="btn btn-outline">Reset Isian</button>
+              <button type="submit" id="saveScoreBtn" class="btn btn-primary">
+                Simpan Nilai ke Rekap &amp; Spreadsheet
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="emptyFormPlaceholder" style="padding: 2.5rem 1rem; text-align: center; color: var(--text-muted);">
+          Silakan pilih peserta dari daftar di samping untuk menginputkan penilaian.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 MGMP Bahasa Indonesia Kabupaten Gresik • Festival Bulan Bahasa dan Sastra Indonesia
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/juri.js"></script>
+</body>
+
+</html>

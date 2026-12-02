@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Panitia — Festival Bulan Bahasa &amp; Sastra Indonesia 2026</title>
+  <link rel="icon" type="image/png" href="assets/logo-mgmp.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" class="brand-logo" />
+        <div>
+          <div class="brand-title">Panel Panitia / Admin MGMP</div>
+          <div class="brand-sub">Manajemen Finalis (10 Peserta/Kategori) &amp; Progres 16 Juri</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <a href="juri.html" class="nav-link">Input Nilai</a>
+        <a href="rekap.html" class="nav-link">Rekap &amp; Juara</a>
+        <a href="admin.html" class="nav-link active">Kelola Panitia</a>
+        <span class="user-pill" id="userBadge">-</span>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.92);">
+          Keluar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="adminAlert" class="alert" style="display: none;"></div>
+
+    <!-- Ringkasan Global -->
+    <section class="grid-4 mb-2">
+      <div class="stat-card">
+        <div class="stat-label">Kategori Lomba</div>
+        <div class="stat-value">8</div>
+      </div>
+      <div class="stat-card navy">
+        <div class="stat-label">Target Finalis / Kategori</div>
+        <div class="stat-value">10</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Total Finalis Terdaftar</div>
+        <div class="stat-value" id="adminTotalFinalists">0</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Penilaian Selesai (2 Juri)</div>
+        <div class="stat-value" id="adminTotalCompleted">0</div>
+      </div>
+    </section>
+
+    <div class="grid-2 mb-2">
+      <!-- Tambah Peserta -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Tambah Peserta Finalis</h2>
+          <span class="badge badge-info">Kuota: 10 / Kategori</span>
+        </div>
+
+        <form id="addParticipantForm">
+          <div class="form-group">
+            <label class="form-label" for="pCategory">Kategori Lomba</label>
+            <select id="pCategory" class="form-control" required></select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pNumber">Nomor Urut / Peserta</label>
+              <input type="text" id="pNumber" class="form-control" placeholder="Misal: SD-OBI-01" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pKelas">Kelas</label>
+              <input type="text" id="pKelas" class="form-control" placeholder="Misal: Kelas 6" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pName">Nama Lengkap Peserta</label>
+            <input type="text" id="pName" class="form-control" placeholder="Nama siswa finalis" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pSchool">Asal Sekolah (SD/MI atau SMP/MTs)</label>
+            <input type="text" id="pSchool" class="form-control" placeholder="Misal: SDN 1 Gresik / SMPN 1 Kebomas" required />
+          </div>
+
+          <button type="submit" id="addParticipantBtn" class="btn btn-primary">
+            + Tambahkan Peserta
+          </button>
+        </form>
+      </section>
+
+      <!-- Pantauan Progres Ringkas -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Ketentuan Penjurian Babak Final</h2>
+        </div>
+        <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.55rem;">
+          <li>Babak final diikuti <strong>10 peserta</strong> di setiap kategori lomba (total 80 finalis untuk 8 kategori).</li>
+          <li>Setiap kategori dinilai oleh <strong>2 orang juri</strong> (Juri 1 &amp; Juri 2) dengan skor maksimal masing-masing <strong>100 poin</strong>.</li>
+          <li>Nilai yang diinputkan juri otomatis terakumulasi ke database Google Spreadsheet dan membentuk tab rekap per kategori.</li>
+          <li>Peringkat diurutkan otomatis berdasarkan <strong>Jumlah Keseluruhan</strong> tertinggi (maksimal 200 poin).</li>
+          <li>Daftar nama peserta juga dapat diisi atau diedit secara massal langsung pada tab <code>Peserta</code> di Google Spreadsheet.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Monitoring Progres Penjurian 8 Kategori -->
+    <section class="card mb-2">
+      <div class="card-header">
+        <h2 class="card-title">Pantauan Progres Penjurian (8 Kategori × 10 Finalis × 2 Juri)</h2>
+        <button type="button" id="refreshAdminBtn" class="btn btn-outline btn-sm">Muat Ulang</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenjang</th>
+              <th>Kategori Lomba</th>
+              <th class="text-right">Finalis</th>
+              <th class="text-right">Dinilai Juri 1</th>
+              <th class="text-right">Dinilai Juri 2</th>
+              <th>Status Kategori</th>
+            </tr>
+          </thead>
+          <tbody id="progressTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Daftar Peserta Terdaftar -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Daftar Finalis Terdaftar</h2>
+        <select id="filterAdminCat" class="form-control" style="width: auto;"></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kategori</th>
+              <th>No. Peserta</th>
+              <th>Nama Peserta</th>
+              <th>Asal Sekolah</th>
+              <th>Kelas</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminParticipantsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 MGMP Bahasa Indonesia Kabupaten Gresik • Festival Bulan Bahasa dan Sastra Indonesia
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
