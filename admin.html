@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +8,7 @@
   <link rel="icon" type="image/png" href="assets/logo-mgmp.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-inner">
@@ -84,7 +86,8 @@
 
           <div class="form-group">
             <label class="form-label" for="pSchool">Asal Sekolah (SD/MI atau SMP/MTs)</label>
-            <input type="text" id="pSchool" class="form-control" placeholder="Misal: SDN 1 Gresik / SMPN 1 Kebomas" required />
+            <input type="text" id="pSchool" class="form-control" placeholder="Misal: SDN 1 Gresik / SMPN 1 Kebomas"
+              required />
           </div>
 
           <button type="submit" id="addParticipantBtn" class="btn btn-primary">
@@ -98,12 +101,14 @@
         <div class="card-header">
           <h2 class="card-title">Ketentuan Penjurian Babak Final</h2>
         </div>
-        <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.55rem;">
-          <li>Babak final diikuti <strong>10 peserta</strong> di setiap kategori lomba (total 80 finalis untuk 8 kategori).</li>
-          <li>Setiap kategori dinilai oleh <strong>2 orang juri</strong> (Juri 1 &amp; Juri 2) dengan skor maksimal masing-masing <strong>100 poin</strong>.</li>
-          <li>Nilai yang diinputkan juri otomatis terakumulasi ke database Google Spreadsheet dan membentuk tab rekap per kategori.</li>
-          <li>Peringkat diurutkan otomatis berdasarkan <strong>Jumlah Keseluruhan</strong> tertinggi (maksimal 200 poin).</li>
-          <li>Daftar nama peserta juga dapat diisi atau diedit secara massal langsung pada tab <code>Peserta</code> di Google Spreadsheet.</li>
+        <ul
+          style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.55rem;">
+          <li>Babak final diikuti <strong>10 peserta</strong> di setiap kategori lomba (total 80 finalis untuk 8
+            kategori).</li>
+          <li>Setiap kategori dinilai oleh <strong>2 orang juri</strong> (Juri 1 &amp; Juri 2) dengan skor maksimal
+            masing-masing <strong>100 poin</strong>.</li>
+          <li>Nilai yang diinputkan juri otomatis terakumulasi ke database rekap per kategori.</li>
+          <li>Peringkat diurutkan otomatis berdasarkan <strong>Jumlah Keseluruhan</strong> tertinggi.</li>
         </ul>
       </section>
     </div>
@@ -164,4 +169,5 @@
   <script src="js/auth.js"></script>
   <script src="js/admin.js"></script>
 </body>
+
 </html>
