@@ -24,8 +24,7 @@ const APP_CONFIG = {
 
   /**
    * Daftar 8 Kategori Lomba (4 SD/MI, 4 SMP/MTs)
-   * Jenjang SD/MI dijuri oleh 3 orang juri (maks. 300 poin), jenjang SMP/MTs dijuri oleh 2 orang juri (maks. 200 poin).
-   * Total bobot aspek per juri = 100.
+   * SD/MI dinilai 3 juri dan SMP/MTs 2 juri. Tiap bagian penilaian berbobot 100 poin.
    */
   CATEGORIES: [
     {
@@ -50,10 +49,11 @@ const APP_CONFIG = {
       juryCount: 3,
       sheetName: 'Rekap_SD_BacaPuisi',
       criteria: [
-        { key: 'penghayatan', label: 'Penghayatan & Penjiwaan', max: 35 },
-        { key: 'vokal_artikulasi', label: 'Vokal, Artikulasi & Intonasi', max: 30 },
-        { key: 'ekspresi_mimik', label: 'Ekspresi, Mimik & Gestur', max: 20 },
-        { key: 'penampilan', label: 'Sikap & Penampilan', max: 15 }
+        { key: 'pelafalan_artikulasi', label: 'Pelafalan / Artikulasi', max: 20, description: 'Kejelasan pengucapan kata dan artikulasi vokal.' },
+        { key: 'intonasi', label: 'Intonasi', max: 20, description: 'Tinggi rendah suara dan aksentuasi kata penting.' },
+        { key: 'ekspresi_penghayatan', label: 'Ekspresi & Penghayatan', max: 30, description: 'Kesesuaian raut wajah dan penjiwaan isi puisi.' },
+        { key: 'gestur_gerak_tubuh', label: 'Gestur / Gerak Tubuh', max: 15, description: 'Sikap tubuh dan gerakan wajar yang mendukung.' },
+        { key: 'kelancaran_percaya_diri', label: 'Kelancaran & Percaya Diri', max: 15, description: 'Kelancaran pembacaan dan kontak mata.' }
       ]
     },
     {
@@ -64,10 +64,11 @@ const APP_CONFIG = {
       juryCount: 3,
       sheetName: 'Rekap_SD_Mendongeng',
       criteria: [
-        { key: 'penguasaan_cerita', label: 'Penguasaan Materi & Alur Cerita', max: 30 },
-        { key: 'vokal_karakter', label: 'Intonasi & Penokohan Suara', max: 30 },
-        { key: 'ekspresi_gerak', label: 'Ekspresi, Mimik & Bahasa Tubuh', max: 25 },
-        { key: 'kreativitas_properti', label: 'Kreativitas & Properti Pendukung', max: 15 }
+        { key: 'penguasaan_cerita_alur', label: 'Penguasaan Cerita & Alur', max: 20, description: 'Kelancaran, pemahaman alur dongeng, dan ketepatan penyampaian pesan/moral.' },
+        { key: 'vokal_artikulasi', label: 'Vokal & Artikulasi', max: 20, description: 'Kejelasan pelafalan, pemenggalan kata, ketepatan intonasi, dan variasi karakter suara.' },
+        { key: 'ekspresi_penjiwaan', label: 'Ekspresi & Penjiwaan', max: 30, description: 'Kesesuaian mimik wajah, penghayatan karakter tokoh, serta daya pikat bercerita.' },
+        { key: 'gestur_penguasaan_panggung', label: 'Gestur & Penguasaan Panggung', max: 15, description: 'Bahasa tubuh, gerakan wajar penunjang cerita, serta keberanian dan kontak mata.' },
+        { key: 'kreativitas_properti', label: 'Kreativitas & Properti', max: 15, description: 'Keserasian kostum/properti serta daya tarik kreativitas keseluruhan penyajian.' }
       ]
     },
     {
@@ -78,10 +79,9 @@ const APP_CONFIG = {
       juryCount: 3,
       sheetName: 'Rekap_SD_Vlog',
       criteria: [
-        { key: 'kesesuaian_tema', label: 'Kesesuaian Tema & Pesan', max: 30 },
-        { key: 'bahasa_penyampaian', label: 'Penggunaan Bahasa Indonesia & Komunikasi', max: 25 },
-        { key: 'kreativitas_konten', label: 'Kreativitas & Orisinalitas Ide', max: 25 },
-        { key: 'visual_editing', label: 'Kualitas Audio, Visual & Editing', max: 20 }
+        { key: 'kesesuaian_tema_isi_pesan', label: 'Kesesuaian dengan Tema & Isi Pesan', max: 40, description: 'Relevansi ide/konten dengan tema utama, kejelasan penyampaian pesan, dan nilai edukasi/inspirasi.' },
+        { key: 'kreativitas_orisinalitas', label: 'Kreativitas & Orisinalitas', max: 40, description: 'Keunikan ide, cara bercerita (storytelling) yang menarik, konsep yang segar, dan orisinalitas karya.' },
+        { key: 'kualitas_teknis_produksi', label: 'Kualitas Teknis Produksi', max: 20, description: 'Kualitas visual (gambar/pencahayaan), kualitas audio/suara, teknik pengambilan gambar (cinematography), dan proses penyuntingan (editing).' }
       ]
     },
     {
@@ -106,10 +106,12 @@ const APP_CONFIG = {
       juryCount: 2,
       sheetName: 'Rekap_SMP_Esai',
       criteria: [
-        { key: 'kesesuaian_orisinalitas', label: 'Kesesuaian Tema & Orisinalitas Gagasan', max: 30 },
-        { key: 'struktur_argumentasi', label: 'Struktur & Kekuatan Argumentasi', max: 30 },
-        { key: 'kaidah_kebahasaan', label: 'Ketepatan Bahasa & EYD V', max: 25 },
-        { key: 'kedalaman_simpul', label: 'Kedalaman Analisis & Simpulan', max: 15 }
+        { key: 'ketepatan_memahami_topik', label: 'Ketepatan memahami ide/topik yang diberikan', max: 20, description: 'Ketepatan memahami ide atau topik yang menjadi dasar penulisan esai.' },
+        { key: 'orisinalitas_kreativitas_gagasan', label: 'Orisinalitas dan kreativitas gagasan', max: 25, description: 'Keaslian dan kreativitas gagasan yang dikembangkan dalam esai.' },
+        { key: 'kedalaman_argumentasi', label: 'Kedalaman argumentasi', max: 20, description: 'Kedalaman argumentasi dalam mengembangkan gagasan.' },
+        { key: 'struktur_keterpaduan_esai', label: 'Struktur dan keterpaduan esai', max: 15, description: 'Keteraturan struktur dan keterpaduan antarbagian esai.' },
+        { key: 'ketepatan_efektivitas_bahasa', label: 'Ketepatan dan efektivitas bahasa', max: 15, description: 'Ketepatan penggunaan bahasa dan efektivitas penyampaian gagasan.' },
+        { key: 'kekuatan_judul_penutup', label: 'Kekuatan judul dan penutup', max: 5, description: 'Daya tarik judul dan kekuatan bagian penutup esai.' }
       ]
     },
     {
@@ -119,11 +121,28 @@ const APP_CONFIG = {
       kelas: 'Kelas 7–9',
       juryCount: 2,
       sheetName: 'Rekap_SMP_CiptaBacaPuisi',
-      criteria: [
-        { key: 'cipta_diksi', label: 'Cipta: Kesesuaian Tema, Diksi & Gaya Bahasa', max: 35 },
-        { key: 'cipta_amanat', label: 'Cipta: Orisinalitas & Kedalaman Makna', max: 20 },
-        { key: 'baca_penghayatan', label: 'Baca: Penghayatan & Ekspresi', max: 25 },
-        { key: 'baca_vokal', label: 'Baca: Vokal, Artikulasi & Penampilan', max: 20 }
+      assessments: [
+        {
+          key: 'cipta_puisi',
+          label: 'A. Aspek yang Dinilai dalam Cipta Puisi',
+          criteria: [
+            { key: 'cipta_kesesuaian_tema', label: 'Kesesuaian tema', max: 20 },
+            { key: 'cipta_diksi', label: 'Diksi/pilihan kata', max: 20 },
+            { key: 'cipta_pengimajian_citraan', label: 'Pengimajian/Citraan', max: 20 },
+            { key: 'cipta_majas_rima', label: 'Majas atau Rima', max: 20 },
+            { key: 'cipta_amanat_rasa', label: 'Amanat/rasa', max: 20 }
+          ]
+        },
+        {
+          key: 'baca_puisi',
+          label: 'B. Aspek yang Dinilai dalam Baca Puisi',
+          criteria: [
+            { key: 'baca_penghayatan_ekspresi', label: 'Penghayatan / Ekspresi', max: 30, description: 'Kedalaman emosi, penjiwaan karakter puisi, ketepatan mimik wajah, dan konsistensi suasana rasa.' },
+            { key: 'baca_vokal_teknik_suara', label: 'Vokal / Teknik Suara', max: 30, description: 'Kejelasan artikulasi, ketepatan intonasi (tinggi-rendah nada), kontrol volume, dan pengaturan napas.' },
+            { key: 'baca_interpretasi_penafsiran', label: 'Interpretasi Penafsiran', max: 20, description: 'Pemahaman makna puisi yang tersirat melalui penekanan kata (aksen) dan pemenggalan kalimat (phrasing).' },
+            { key: 'baca_penampilan_gestur', label: 'Penampilan / Gestur', max: 20, description: 'Penguasaan panggung, ketepatan bahasa tubuh (gerak tangan/posisi), keserasian kostum, dan kesiapan mental.' }
+          ]
+        }
       ]
     },
     {
@@ -133,11 +152,26 @@ const APP_CONFIG = {
       kelas: 'Kelas 7–9',
       juryCount: 2,
       sheetName: 'Rekap_SMP_MembacaBerita',
-      criteria: [
-        { key: 'artikulasi_pelafalan', label: 'Artikulasi, Pelafalan & Ketepatan Kata', max: 30 },
-        { key: 'intonasi_tempo', label: 'Intonasi, Jeda & Tempo Membaca', max: 30 },
-        { key: 'ekspresi_kontak', label: 'Ekspresi, Mimik & Kontak Mata', max: 25 },
-        { key: 'sikap_penampilan', label: 'Sikap Jurnalistik & Penampilan', max: 15 }
+      assessments: [
+        {
+          key: 'penulisan_naskah_berita',
+          label: 'A. Penilaian Penulisan Naskah Berita (Babak Final)',
+          criteria: [
+            { key: 'berita_kesesuaian_stimulus', label: 'Kesesuaian dengan Stimulus & Kelengkapan Unsur (5W+1H)', max: 40, description: 'Ketepatan menangkap inti stimulus serta kelengkapan informasi berita.' },
+            { key: 'berita_struktur_kebahasaan', label: 'Struktur & Kebahasaan Teks Berita', max: 30, description: 'Kejelasan struktur berita (Judul, Teras Berita, Perangkai) dan keefektifan bahasa.' },
+            { key: 'berita_orisinalitas_sudut_pandang', label: 'Orisinalitas & Sudut Pandang (Angle)', max: 30, description: 'Keunikan penyajian berita dan ketajaman sudut pandang penulisan.' }
+          ]
+        },
+        {
+          key: 'pembacaan_berita',
+          label: 'B. Penilaian Pembacaan Berita (Babak Final)',
+          criteria: [
+            { key: 'baca_berita_vokal_artikulasi', label: 'Vokal & Artikulasi', max: 30, description: 'Kejelasan pelafalan, artikulasi vokal, dan kelancaran pengucapan.' },
+            { key: 'baca_berita_intonasi_aksentuasi', label: 'Intonasi & Aksentuasi', max: 25, description: 'Dinamika pada suara, pemenggalan kata, dan penekanan kata kunci berita.' },
+            { key: 'baca_berita_penampilan_bahasa_tubuh', label: 'Penampilan & Bahasa Tubuh', max: 25, description: 'Kepercayaan diri, kontak mata (eye contact), gestur, dan wibawa news anchor.' },
+            { key: 'baca_berita_ketepatan_waktu_sikap', label: 'Ketepatan Waktu & Sikap', max: 20, description: 'Kepatuhan durasi 3–5 menit serta etika pembacaan berita dari pembuka hingga penutup.' }
+          ]
+        }
       ]
     }
   ]
@@ -156,6 +190,18 @@ function getCategoryById(categoryId) {
 function getCategoryJuryCount(categoryOrId) {
   const cat = typeof categoryOrId === 'string' ? getCategoryById(categoryOrId) : categoryOrId;
   return cat && cat.juryCount ? Number(cat.juryCount) : 2;
+}
+
+function getCategoryAssessmentSections(category) {
+  if (category.assessments) return category.assessments;
+  return [{ key: 'overall', label: '', criteria: category.criteria }];
+}
+
+function getCategoryMaxScore(category) {
+  return getCategoryAssessmentSections(category).reduce(
+    (total, section) => total + section.criteria.reduce((sectionTotal, criterion) => sectionTotal + criterion.max, 0),
+    0
+  );
 }
 
 /**

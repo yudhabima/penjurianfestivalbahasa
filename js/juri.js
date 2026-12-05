@@ -32,6 +32,8 @@
   const emptyPlaceholder = document.getElementById('emptyFormPlaceholder');
   const criteriaContainer = document.getElementById('criteriaContainer');
   const liveTotalEl = document.getElementById('liveTotalScore');
+  const maxScorePerJuriEl = document.getElementById('maxScorePerJuri');
+  const maxScorePerJuriTotalEl = document.getElementById('maxScorePerJuriTotal');
   const bannerSlotEl = document.getElementById('bannerSlotLabel');
   const juryNotesEl = document.getElementById('juryNotes');
   const lastSavedInfoEl = document.getElementById('lastSavedInfo');
@@ -107,6 +109,9 @@
     categoryHeaderEl.textContent = `${cat.jenjang} — ${cat.name} (${cat.kelas}) • Slot Juri ${state.juriSlot}`;
     statRoleEl.textContent = `Juri ${state.juriSlot} • ${cat.jenjang}`;
     bannerSlotEl.textContent = `Juri ${state.juriSlot}`;
+    const maxScore = getCategoryMaxScore(cat);
+    maxScorePerJuriEl.textContent = maxScore;
+    maxScorePerJuriTotalEl.textContent = maxScore;
 
     const total = state.participants.length;
     const dinilai = state.participants.filter(p => Boolean(getMyScoreFor(p.id))).length;
@@ -150,11 +155,16 @@
   }
 
   function updateLiveTotal() {
-    const inputs = criteriaContainer.querySelectorAll('input[data-criteria-key]');
     let sum = 0;
-    inputs.forEach(inp => {
-      const val = parseFloat(inp.value);
-      if (!Number.isNaN(val)) sum += val;
+    criteriaContainer.querySelectorAll('.assessment-section').forEach(section => {
+      let sectionTotal = 0;
+      section.querySelectorAll('input[data-criteria-key]').forEach(inp => {
+        const val = parseFloat(inp.value);
+        if (!Number.isNaN(val)) sectionTotal += val;
+      });
+      const sectionTotalEl = section.querySelector('[data-assessment-total]');
+      if (sectionTotalEl) sectionTotalEl.textContent = Math.round(sectionTotal * 100) / 100;
+      sum += sectionTotal;
     });
     liveTotalEl.textContent = Math.round(sum * 100) / 100;
   }
@@ -182,34 +192,57 @@
     }
 
     criteriaContainer.innerHTML = '';
-    cat.criteria.forEach(c => {
-      const prevVal = existing && existing.breakdown ? existing.breakdown[c.key] ?? '' : '';
-      const row = document.createElement('div');
-      row.className = 'criteria-row';
-      row.innerHTML = `
-        <div>
-          <label class="form-label" for="crit_${c.key}" style="margin-bottom: 0.1rem;">${escapeHtml(c.label)}</label>
-          <div style="font-size: 0.78rem; color: var(--text-muted);">Rentang nilai: 0 – ${c.max}</div>
-        </div>
-        <div class="criteria-score-wrap">
-          <input
-            type="number"
-            id="crit_${c.key}"
-            data-criteria-key="${c.key}"
-            data-max="${c.max}"
-            class="form-control"
-            min="0"
-            max="${c.max}"
-            step="0.5"
-            value="${prevVal}"
-            placeholder="0"
-            required
-          />
-          <span class="criteria-max">/ ${c.max}</span>
-        </div>
-      `;
-      row.querySelector('input').addEventListener('input', updateLiveTotal);
-      criteriaContainer.appendChild(row);
+    getCategoryAssessmentSections(cat).forEach(section => {
+      const sectionEl = document.createElement('section');
+      sectionEl.className = 'assessment-section';
+      sectionEl.dataset.assessmentKey = section.key;
+      sectionEl.dataset.assessmentMax = section.criteria.reduce((total, criterion) => total + criterion.max, 0);
+
+      if (section.label) {
+        const heading = document.createElement('h3');
+        heading.className = 'assessment-heading';
+        heading.textContent = section.label;
+        sectionEl.appendChild(heading);
+      }
+
+      section.criteria.forEach(c => {
+        const prevVal = existing && existing.breakdown ? existing.breakdown[c.key] ?? '' : '';
+        const row = document.createElement('div');
+        row.className = 'criteria-row';
+        row.innerHTML = `
+          <div>
+            <label class="form-label" for="crit_${c.key}" style="margin-bottom: 0.1rem;">${escapeHtml(c.label)}</label>
+            ${c.description ? `<div class="criteria-description">${escapeHtml(c.description)}</div>` : ''}
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Rentang nilai: 0 – ${c.max}</div>
+          </div>
+          <div class="criteria-score-wrap">
+            <input
+              type="number"
+              id="crit_${c.key}"
+              data-criteria-key="${c.key}"
+              data-max="${c.max}"
+              class="form-control"
+              min="0"
+              max="${c.max}"
+              step="0.5"
+              value="${prevVal}"
+              placeholder="0"
+              required
+            />
+            <span class="criteria-max">/ ${c.max}</span>
+          </div>
+        `;
+        row.querySelector('input').addEventListener('input', updateLiveTotal);
+        sectionEl.appendChild(row);
+      });
+
+      if (section.label) {
+        const subtotal = document.createElement('div');
+        subtotal.className = 'assessment-subtotal';
+        subtotal.innerHTML = `Subtotal bagian: <strong data-assessment-total>0</strong> / ${sectionEl.dataset.assessmentMax} poin`;
+        sectionEl.appendChild(subtotal);
+      }
+      criteriaContainer.appendChild(sectionEl);
     });
 
     juryNotesEl.value = existing ? (existing.notes || '') : '';
@@ -267,7 +300,8 @@
     const breakdown = {};
     let totalScore = 0;
 
-    for (const c of cat.criteria) {
+    const criteria = getCategoryAssessmentSections(cat).flatMap(section => section.criteria);
+    for (const c of criteria) {
       const inp = document.getElementById(`crit_${c.key}`);
       const val = parseFloat(inp.value);
       if (Number.isNaN(val) || val < 0 || val > c.max) {

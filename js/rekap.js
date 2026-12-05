@@ -23,6 +23,16 @@
   const tableHeading = document.getElementById('tableCategoryHeading');
   const tableSub = document.getElementById('tableCategorySub');
 
+  const juryNamesByCategory = {
+    'sd-puisi': ['Estri Novita, S.Pd., M.Pd.', 'Samrotul Fuadah, S. Pd.', 'Kariyati, S.Pd.'],
+    'sd-vlog': ['Sholihatun Nazilah, S.Pd.', 'Hana Pertiwi, S. Pd.', 'Syaifuddin Zuhri, S. Pd.'],
+    'sd-dongeng': ['Siti Ummu Kulsum, S. Pd.', 'Lya Werdyaningsih, S. Pd.', 'Yusuf Ali Putro, S.Pd., S.Pd.I.'],
+    'smp-esai': ['Yanita Intan Sari, M.Pd.', 'Nabila Eka Agustin, STr.Kes.'],
+    'smp-cipta-puisi': ['Khusnul Khuluq, M.Pd.', 'Dewi Musdalifah, S.Pd.'],
+    'smp-berita': ['Yudha Bima Herlambang, S.Pd.', 'Hafidz Zaki']
+  };
+  const chairpersonName = 'Yusuf Ali Putro, S.Pd., S.Pd.I.';
+
   let currentRows = [];
 
   function populateCategories(preferredId) {
@@ -121,10 +131,12 @@
     return merged;
   }
 
-  function renderTableStructure(juryCount) {
+  function renderTableStructure(category) {
+    const juryCount = getCategoryJuryCount(category);
+    const scoreMaxPerJury = getCategoryMaxScore(category);
     const juryHeaders = [];
     for (let i = 1; i <= juryCount; i++) {
-      juryHeaders.push(`<th class="text-right">Total Juri ${i}</th>`);
+      juryHeaders.push(`<th class="text-right">Total Juri ${i} (maks. ${scoreMaxPerJury})</th>`);
       juryHeaders.push(`<th>Catatan Juri ${i}</th>`);
     }
 
@@ -142,22 +154,24 @@
 
     if (printSignGrid) {
       const cols = juryCount + 1;
+      const juryNames = juryNamesByCategory[category.id] || [];
       const jurySignBoxes = [];
       for (let i = 1; i <= juryCount; i++) {
+        const name = juryNames[i - 1];
         jurySignBoxes.push(`
-          <div>
-            <p>Juri ${i},</p>
-            <br /><br /><br /><br />
-            <p>_____________________________</p>
+          <div class="signature-block">
+            <p class="signature-role">Juri ${i},</p>
+            <div class="signature-space"></div>
+            <p class="signature-name">${name ? escapeHtml(name) : '<span class="signature-blank">________________________</span>'}</p>
           </div>
         `);
       }
-      printSignGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      printSignGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
       printSignGrid.innerHTML = `
-        <div>
-          <p>Mengetahui,<br />Ketua MGMP Bahasa Indonesia Kab. Gresik</p>
-          <br /><br /><br />
-          <p>_____________________________</p>
+        <div class="signature-block">
+          <p class="signature-role">Mengetahui,<br />Ketua MGMP Bahasa Indonesia Kabupaten Gresik</p>
+          <div class="signature-space"></div>
+          <p class="signature-name">${escapeHtml(chairpersonName)}</p>
         </div>
         ${jurySignBoxes.join('')}
       `;
@@ -166,10 +180,11 @@
 
   function renderTable(category, rows) {
     const juryCount = getCategoryJuryCount(category);
-    const maxTotal = juryCount * 100;
+    const scoreMaxPerJury = getCategoryMaxScore(category);
+    const maxTotal = juryCount * scoreMaxPerJury;
     const totalColumns = 6 + juryCount * 2;
 
-    renderTableStructure(juryCount);
+    renderTableStructure(category);
 
     statCatTitle.textContent = `${category.jenjang} • ${category.name}`;
     statTotalPeserta.textContent = rows.length;
@@ -234,7 +249,7 @@
 
     const juryCount = getCategoryJuryCount(category);
     const totalColumns = 6 + juryCount * 2;
-    renderTableStructure(juryCount);
+    renderTableStructure(category);
 
     rekapAlert.style.display = 'none';
     tableBody.innerHTML = `
@@ -263,7 +278,7 @@
     const juryCount = getCategoryJuryCount(category);
     const juryHeaders = [];
     for (let i = 1; i <= juryCount; i++) {
-      juryHeaders.push(`Total Juri ${i}`, `Catatan Juri ${i}`);
+      juryHeaders.push(`Total Juri ${i} (maks. ${getCategoryMaxScore(category)})`, `Catatan Juri ${i}`);
     }
 
     const headers = [

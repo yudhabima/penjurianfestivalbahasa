@@ -31,11 +31,14 @@
 
   <main class="container">
     <!-- Kop Surat Khusus Saat Cetak / Print -->
-    <div class="print-header">
-      <img src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" style="height: 54px; width: auto; margin-bottom: 0.35rem;" />
-      <h2 style="font-size: 1.2rem; margin-bottom: 0.2rem;">MGMP BAHASA INDONESIA KABUPATEN GRESIK</h2>
-      <h3 style="font-size: 1rem; margin-bottom: 0.2rem;">FESTIVAL BULAN BAHASA DAN SASTRA INDONESIA 2026</h3>
-      <p style="font-size: 0.85rem;">Tema: "Semangat Satu, Bahasa Indonesia" • Berita Acara Rekapitulasi Nilai &amp; Urutan Juara</p>
+    <div class="print-header print-letterhead">
+      <img class="letterhead-logo" src="assets/logo-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" />
+      <div class="letterhead-copy">
+        <h2>MGMP BAHASA INDONESIA KABUPATEN GRESIK</h2>
+        <h3>FESTIVAL BULAN BAHASA DAN SASTRA INDONESIA 2026</h3>
+        <p>Tema: "Semangat Satu, Bahasa Indonesia" • Berita Acara Rekapitulasi Nilai &amp; Urutan Juara</p>
+      </div>
+      <img class="letterhead-logo" src="assets/logo-mgmp.png" alt="Logo MGMP Bahasa Indonesia Gresik" />
     </div>
 
     <!-- Filter & Aksi -->
@@ -123,24 +126,8 @@
       </div>
 
       <!-- Area Tanda Tangan Khusus Cetak -->
-      <div class="print-header" style="border: none; margin-top: 2rem; text-align: left;">
-        <div id="printSignGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; font-size: 0.85rem;">
-          <div>
-            <p>Mengetahui,<br />Ketua MGMP Bahasa Indonesia Kab. Gresik</p>
-            <br /><br /><br />
-            <p>_____________________________</p>
-          </div>
-          <div>
-            <p>Juri 1,</p>
-            <br /><br /><br /><br />
-            <p>_____________________________</p>
-          </div>
-          <div>
-            <p>Juri 2,</p>
-            <br /><br /><br /><br />
-            <p>_____________________________</p>
-          </div>
-        </div>
+      <div class="print-header" style="border: none; margin-top: 2rem;">
+        <div id="printSignGrid" class="signature-grid"></div>
       </div>
     </section>
   </main>

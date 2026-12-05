@@ -387,6 +387,29 @@ textarea.form-control {
 }
 
 /* Criteria Input Box */
+.assessment-section {
+  margin-bottom: 1.25rem;
+}
+
+.assessment-heading {
+  margin: 0 0 0.75rem;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.criteria-description {
+  margin: 0.15rem 0 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.assessment-subtotal {
+  margin: -0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
 .criteria-row {
   display: grid;
   grid-template-columns: 1fr 120px;
@@ -592,6 +615,56 @@ tbody tr:hover {
     padding-bottom: 0.75rem;
     margin-bottom: 1rem;
   }
+  .print-header.print-letterhead {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .letterhead-logo {
+    max-width: 72px;
+    max-height: 72px;
+  }
+  .letterhead-copy h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+  }
+  .letterhead-copy h3 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .letterhead-copy p {
+    font-size: 0.85rem;
+  }
+  .signature-grid {
+    display: grid;
+    gap: 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+  .signature-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .signature-role {
+    min-height: 2.5rem;
+    margin-bottom: 0;
+  }
+  .signature-space {
+    height: 3rem;
+  }
+  .signature-name {
+    min-height: 2rem;
+    margin: 0;
+    font-weight: 700;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  .signature-blank {
+    white-space: nowrap;
+  }
   th {
     background: #e2e8f0 !important;
     color: #000000 !important;
@@ -602,5 +675,23 @@ tbody tr:hover {
 
 .print-header {
   display: none;
+}
+
+.print-letterhead {
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.letterhead-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.signature-grid {
+  display: grid;
 }
 
