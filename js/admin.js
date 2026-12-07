@@ -65,11 +65,9 @@
       const j3Count = new Set(catScores.filter(s => Number(s.juriSlot) === 3).map(s => s.participantId)).size;
       const total = catParticipants.length;
 
-      const allComplete =
-        j1Count >= total &&
-        j2Count >= total &&
-        (juryCount < 3 || j3Count >= total);
-      const anyProgress = j1Count > 0 || j2Count > 0 || (juryCount >= 3 && j3Count > 0);
+      const scoreCountsBySlot = [j1Count, j2Count, j3Count].slice(0, juryCount);
+      const allComplete = scoreCountsBySlot.every(count => count >= total);
+      const anyProgress = scoreCountsBySlot.some(count => count > 0);
 
       let statusHtml = '<span class="badge badge-neutral">Belum Ada Peserta</span>';
       if (total > 0) {

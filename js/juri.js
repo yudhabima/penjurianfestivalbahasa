@@ -5,6 +5,10 @@
 (function initJuriPage() {
   const user = Auth.requireAuth();
   if (!user) return;
+  if (user.role === 'juri' && Number(user.juriSlot) > getCategoryJuryCount(user.categoryId)) {
+    Auth.logout();
+    return;
+  }
   Auth.setupNavbar(user);
 
   const state = {
@@ -206,7 +210,9 @@
       }
 
       section.criteria.forEach(c => {
-        const prevVal = existing && existing.breakdown ? existing.breakdown[c.key] ?? '' : '';
+        const prevVal = existing && existing.breakdown
+          ? existing.breakdown[c.key] ?? (c.key === 'total_nilai' ? existing.totalScore : '')
+          : '';
         const row = document.createElement('div');
         row.className = 'criteria-row';
         row.innerHTML = `
@@ -224,7 +230,7 @@
               class="form-control"
               min="0"
               max="${c.max}"
-              step="0.5"
+              step="${c.step || 0.5}"
               value="${prevVal}"
               placeholder="0"
               required

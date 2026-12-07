@@ -24,7 +24,7 @@ const APP_CONFIG = {
 
   /**
    * Daftar 8 Kategori Lomba (4 SD/MI, 4 SMP/MTs)
-   * SD/MI dinilai 3 juri dan SMP/MTs 2 juri. Tiap bagian penilaian berbobot 100 poin.
+   * Jumlah juri setiap kategori diatur pada properti juryCount.
    */
   CATEGORIES: [
     {
@@ -32,13 +32,10 @@ const APP_CONFIG = {
       jenjang: 'SD/MI',
       name: 'Olimpiade Bahasa Indonesia (OBI)',
       kelas: 'Kelas 5 & 6',
-      juryCount: 3,
+      juryCount: 1,
       sheetName: 'Rekap_SD_OBI',
       criteria: [
-        { key: 'pemahaman_bacaan', label: 'Pemahaman Bacaan & Literasi', max: 30 },
-        { key: 'kaidah_kebahasaan', label: 'Kaidah Kebahasaan & EYD V', max: 30 },
-        { key: 'kosakata_semantik', label: 'Penguasaan Kosakata & Makna', max: 20 },
-        { key: 'penalaran_bahasa', label: 'Penalaran & Ketepatan Jawaban', max: 20 }
+        { key: 'total_nilai', label: 'Nilai Total', max: 100, step: 0.01 }
       ]
     },
     {
@@ -76,12 +73,10 @@ const APP_CONFIG = {
       jenjang: 'SD/MI',
       name: 'Lomba Vlog',
       kelas: 'Kelas 4–6',
-      juryCount: 3,
+      juryCount: 1,
       sheetName: 'Rekap_SD_Vlog',
       criteria: [
-        { key: 'kesesuaian_tema_isi_pesan', label: 'Kesesuaian dengan Tema & Isi Pesan', max: 40, description: 'Relevansi ide/konten dengan tema utama, kejelasan penyampaian pesan, dan nilai edukasi/inspirasi.' },
-        { key: 'kreativitas_orisinalitas', label: 'Kreativitas & Orisinalitas', max: 40, description: 'Keunikan ide, cara bercerita (storytelling) yang menarik, konsep yang segar, dan orisinalitas karya.' },
-        { key: 'kualitas_teknis_produksi', label: 'Kualitas Teknis Produksi', max: 20, description: 'Kualitas visual (gambar/pencahayaan), kualitas audio/suara, teknik pengambilan gambar (cinematography), dan proses penyuntingan (editing).' }
+        { key: 'total_nilai', label: 'Nilai Total', max: 100, step: 0.01 }
       ]
     },
     {
@@ -89,13 +84,10 @@ const APP_CONFIG = {
       jenjang: 'SMP/MTs',
       name: 'Olimpiade Bahasa Indonesia (OBI)',
       kelas: 'Kelas 7, 8, dan 9',
-      juryCount: 2,
+      juryCount: 1,
       sheetName: 'Rekap_SMP_OBI',
       criteria: [
-        { key: 'literasi_kritis', label: 'Literasi Membaca & Pemahaman Kritis', max: 30 },
-        { key: 'tata_bahasa', label: 'Tata Bahasa, Morfologi & Sintaksis', max: 30 },
-        { key: 'sastra_apresiasi', label: 'Apresiasi Sastra & Semantik', max: 20 },
-        { key: 'penalaran_analisis', label: 'Ketepatan Analisis & Uraian', max: 20 }
+        { key: 'total_nilai', label: 'Nilai Total', max: 100, step: 0.01 }
       ]
     },
     {

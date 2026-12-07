@@ -1,6 +1,6 @@
 /**
  * Logika Halaman Rekapitulasi Nilai & Urutan Juara (rekap.html)
- * Menggabungkan nilai seluruh juri (SD/MI: 3 Juri, SMP/MTs: 2 Juri) dan catatan masing-masing juri.
+ * Menggabungkan nilai dan catatan dari seluruh juri pada setiap kategori.
  */
 
 (function initRekapPage() {
